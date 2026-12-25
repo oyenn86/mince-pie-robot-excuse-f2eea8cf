@@ -14,7 +14,8 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160 and "\n" not in LINE
+    if not 1 <= len(LINE) <= 160 or "\n" in LINE:
+        raise ValueError("entry must be one line of 1-160 characters")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
